@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Nails Salon · Manicures &amp; Pedicures in Westover, Arlington VA</title>
+<meta name="description" content="Happy Nails Salon is Westover Village's neighborhood nail studio in Arlington, VA — manicures, pedicures, gel, and dip powder. Walk-ins always welcome.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF3EC;
+    --cream-deep:#F3E6D9;
+    --plum:#4C1F2B;
+    --plum-deep:#33141C;
+    --rose:#B4586A;
+    --rose-soft:#E8B9BE;
+    --gold:#C79A5C;
+    --ink:#2B1B1E;
+    --paper:#FFFCF9;
+    --space-1:8px;
+    --space-2:16px;
+    --space-3:24px;
+    --space-4:32px;
+    --space-5:48px;
+    --space-6:64px;
+    --space-7:96px;
+    --radius:18px;
+    --shadow:0 24px 48px -24px rgba(43,27,30,.35);
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Work Sans',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    font-size:16px;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block;}
+  h1,h2,h3{
+    font-family:'Fraunces',serif;
+    margin:0 0 var(--space-2);
+    font-weight:500;
+    letter-spacing:-.01em;
+    color:var(--plum-deep);
+  }
+  em{font-style:italic;color:var(--rose);}
+  a{color:inherit;text-decoration:none;}
+  p{margin:0 0 var(--space-2);}
+  .container{max-width:1180px;margin:0 auto;padding:0 var(--space-4);}
+  section{position:relative;}
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:.16em;
+    font-size:13px;
+    font-weight:600;
+    color:var(--rose);
+    margin-bottom:var(--space-2);
+    display:inline-block;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:14px 28px;
+    border-radius:100px;
+    font-weight:600;
+    font-size:15px;
+    border:1.5px solid transparent;
+    cursor:pointer;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+  }
+  .btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px;}
+  .btn-primary{background:var(--plum-deep);color:var(--paper);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 28px -12px rgba(51,20,28,.55);}
+  .btn-ghost{background:rgba(38,15,21,.4);backdrop-filter:blur(6px);border-color:rgba(255,255,255,.75);color:var(--paper);}
+  .btn-ghost:hover{background:rgba(38,15,21,.6);transform:translateY(-2px);}
+  .btn-outline{background:transparent;border-color:var(--plum-deep);color:var(--plum-deep);}
+  .btn-outline:hover{background:var(--plum-deep);color:var(--paper);}
+
+  /* NAV */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    padding:26px 0;
+    transition:padding .35s ease, background .35s ease, box-shadow .35s ease;
+  }
+  header.scrolled{
+    padding:12px 0;
+    background:rgba(251,243,236,.92);
+    backdrop-filter:blur(10px);
+    box-shadow:0 8px 24px -16px rgba(43,27,30,.3);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;max-width:1180px;margin:0 auto;padding:0 var(--space-4);}
+  .brand{font-family:'Fraunces',serif;font-style:italic;font-weight:600;font-size:26px;color:var(--paper);transition:color .35s ease;}
+  header.scrolled .brand{color:var(--plum-deep);}
+  .nav-links{display:flex;align-items:center;gap:var(--space-4);}
+  .nav-links a:not(.btn){
+    color:var(--paper);font-weight:500;font-size:15px;position:relative;padding-bottom:2px;
+    transition:color .35s ease;
+  }
+  header.scrolled .nav-links a:not(.btn){color:var(--ink);}
+  .nav-links a:not(.btn)::after{
+    content:'';position:absolute;left:0;bottom:-2px;width:0;height:2px;background:currentColor;
+    transition:width .3s ease;
+  }
+  .nav-links a:not(.btn):hover::after{width:100%;}
+  .nav-call{background:var(--gold);color:var(--plum-deep)!important;padding:10px 22px;border-radius:100px;font-weight:600;}
+  .hamburger{display:none;background:none;border:none;cursor:pointer;padding:8px;z-index:110;}
+  .hamburger span{display:block;width:26px;height:2px;background:var(--paper);margin:6px 0;transition:all .3s ease;}
+  header.scrolled .hamburger span{background:var(--plum-deep);}
+
+  /* HERO */
+  .hero{
+    min-height:100vh;
+    display:flex;align-items:flex-end;
+    position:relative;
+    overflow:hidden;
+    padding-bottom:var(--space-7);
+  }
+  .hero-media{position:absolute;inset:0;z-index:0;overflow:hidden;}
+  .hero-media img{
+    width:100%;height:100%;object-fit:cover;
+    filter:saturate(.5) brightness(.5);
+    animation:kenburns 18s ease-in-out infinite alternate;
+  }
+  @keyframes kenburns{from{transform:scale(1) translate(0,0);}to{transform:scale(1.12) translate(-1%,-2%);}}
+  .hero-scrim{
+    position:absolute;inset:0;z-index:1;
+    background:linear-gradient(180deg, rgba(28,10,14,.55) 0%, rgba(28,10,14,.68) 50%, rgba(28,10,14,.96) 100%);
+  }
+  .hero-content{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 var(--space-4);width:100%;}
+  .hero h1{
+    color:var(--paper);
+    font-size:clamp(2.6rem, 6vw, 4.6rem);
+    line-height:1.03;
+    max-width:14ch;
+    margin-bottom:var(--space-3);
+    text-shadow:0 4px 20px rgba(0,0,0,.55);
+  }
+  .hero-sub{color:rgba(255,252,249,.95);font-size:clamp(1rem,2vw,1.2rem);max-width:46ch;margin-bottom:var(--space-4);text-shadow:0 2px 12px rgba(0,0,0,.5);}
+  .hero-ctas{display:flex;gap:var(--space-2);flex-wrap:wrap;margin-bottom:var(--space-5);}
+  .hero-stats{display:flex;gap:var(--space-6);flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.25);padding-top:var(--space-3);}
+  .stat-num{font-family:'Fraunces',serif;font-size:2rem;color:var(--paper);font-weight:600;}
+  .stat-label{font-size:13px;color:rgba(255,252,249,.8);text-transform:uppercase;letter-spacing:.1em;}
+
+  /* REVEAL */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.is-visible{opacity:1;transform:translateY(0);}
+
+  /* STORY */
+  .story{padding:var(--space-7) 0;background:var(--paper);}
+  .story-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--space-6);align-items:center;}
+  .story-photo{position:relative;}
+  .story-photo img{border-radius:var(--radius);box-shadow:var(--shadow);width:100%;height:520px;object-fit:cover;object-position:top;}
+  .story-photo::after{
+    content:'';position:absolute;bottom:-28px;left:-28px;width:130px;height:130px;
+    border:2px solid var(--gold);border-radius:var(--radius);z-index:-1;
+  }
+  .story-text p{font-size:1.08rem;color:#4a3237;}
+  .story h2{font-size:clamp(1.9rem,3vw,2.6rem);}
+
+  /* SERVICES - bento */
+  .services{padding:var(--space-7) 0;background:var(--cream-deep);position:relative;}
+  .section-head{max-width:640px;margin-bottom:var(--space-6);}
+  .section-head h2{font-size:clamp(2rem,3.4vw,2.8rem);}
+  .bento{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:var(--space-3);
+  }
+  .svc-card{
+    background:var(--paper);
+    border-radius:var(--radius);
+    padding:var(--space-4);
+    box-shadow:0 10px 30px -18px rgba(43,27,30,.25);
+    transition:transform .3s ease, box-shadow .3s ease;
+    display:flex;flex-direction:column;
+  }
+  .svc-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px -18px rgba(43,27,30,.35);}
+  .svc-card.span-4{grid-column:span 4;}
+  .svc-card.span-2{grid-column:span 2;}
+  .svc-card.span-3{grid-column:span 3;}
+  .svc-card.featured{background:var(--plum-deep);color:var(--paper);}
+  .svc-card.featured h3{color:var(--paper);}
+  .svc-card.featured .svc-row{border-color:rgba(255,255,255,.18);}
+  .svc-card.featured .price{color:var(--gold);}
+  .svc-card h3{font-size:1.35rem;margin-bottom:var(--space-2);}
+  .svc-row{display:flex;justify-content:space-between;gap:var(--space-2);padding:10px 0;border-bottom:1px dashed rgba(43,27,30,.15);font-size:15px;}
+  .svc-row:last-child{border-bottom:none;}
+  .svc-name{font-weight:500;}
+  .svc-desc{font-size:13px;color:#8a6b70;display:block;margin-top:2px;}
+  .featured .svc-desc{color:rgba(255,252,249,.65);}
+  .price{font-family:'Fraunces',serif;font-weight:600;color:var(--rose);white-space:nowrap;}
+  .walkins-note{
+    margin-top:var(--space-5);
+    display:flex;align-items:center;gap:var(--space-3);
+    background:var(--paper);border-radius:100px;padding:14px 28px;width:fit-content;
+    box-shadow:0 10px 30px -18px rgba(43,27,30,.25);
+  }
+  .walkins-dot{width:10px;height:10px;border-radius:50%;background:#4d9a5c;flex-shrink:0;box-shadow:0 0 0 4px rgba(77,154,92,.2);}
+
+  /* GALLERY / PROCESS split */
+  .process{padding:var(--space-7) 0;background:var(--paper);}
+  .process-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:var(--space-6);align-items:center;}
+  .process-photo img{border-radius:var(--radius);box-shadow:var(--shadow);width:100%;height:600px;object-fit:cover;}
+  .process-list{display:flex;flex-direction:column;gap:var(--space-4);}
+  .process-item{display:flex;gap:var(--space-3);}
+  .process-index{
+    font-family:'Fraunces',serif;font-style:italic;font-size:2rem;color:var(--rose-soft);
+    -webkit-text-stroke:1px var(--rose);color:transparent;flex-shrink:0;width:56px;
+  }
+  .process-item h3{font-size:1.2rem;margin-bottom:4px;}
+  .process-item p{color:#5c4247;font-size:15px;margin:0;}
+
+  /* TESTIMONIALS */
+  .testimonials{padding:var(--space-7) 0;background:var(--plum-deep);color:var(--paper);}
+  .testimonials .eyebrow{color:var(--gold);}
+  .testimonials h2{color:var(--paper);}
+  .t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-3);margin-top:var(--space-5);}
+  .t-card{
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:var(--radius);
+    padding:var(--space-4);
+  }
+  .t-stars{color:var(--gold);letter-spacing:2px;margin-bottom:var(--space-2);font-size:14px;}
+  .t-quote{font-size:15.5px;color:rgba(255,252,249,.9);margin-bottom:var(--space-3);}
+  .t-name{font-weight:600;font-family:'Fraunces',serif;}
+  .t-role{font-size:13px;color:rgba(255,252,249,.6);}
+
+  /* HOURS & LOCATION */
+  .visit{padding:var(--space-7) 0;background:var(--cream);}
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6);}
+  .visit-card{background:var(--paper);border-radius:var(--radius);padding:var(--space-5);box-shadow:0 10px 30px -18px rgba(43,27,30,.2);}
+  .hours-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(43,27,30,.08);font-size:15px;}
+  .hours-row:last-child{border-bottom:none;}
+  .hours-row span:first-child{font-weight:600;}
+  .contact-line{display:flex;align-items:center;gap:14px;margin-bottom:var(--space-3);font-size:1.05rem;}
+  .contact-icon{
+    width:44px;height:44px;border-radius:50%;background:var(--rose-soft);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;
+  }
+  .contact-line a{font-weight:600;color:var(--plum-deep);border-bottom:2px solid var(--gold);}
+  .contact-line a:hover{color:var(--rose);}
+
+  /* FINAL CTA */
+  .final-cta{
+    padding:var(--space-7) 0;
+    background:linear-gradient(135deg,var(--rose) 0%,var(--plum-deep) 100%);
+    text-align:center;color:var(--paper);
+  }
+  .final-cta h2{color:var(--paper);font-size:clamp(2rem,4vw,3.2rem);max-width:16ch;margin:0 auto var(--space-3);}
+  .final-cta p{color:rgba(255,252,249,.88);max-width:52ch;margin:0 auto var(--space-4);font-size:1.1rem;}
+  .final-cta .hero-ctas{justify-content:center;margin-bottom:0;}
+
+  footer{background:var(--plum-deep);color:rgba(255,252,249,.75);padding:var(--space-6) 0 var(--space-4);}
+  .footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:var(--space-5);margin-bottom:var(--space-5);}
+  footer h3{color:var(--paper);font-size:1.5rem;}
+  footer .brand-tag{color:rgba(255,252,249,.6);font-size:14px;max-width:32ch;}
+  footer a{color:rgba(255,252,249,.75);}
+  footer a:hover{color:var(--gold);}
+  .footer-col h4{color:var(--paper);font-size:14px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:var(--space-2);}
+  .footer-col p, .footer-col a{display:block;font-size:14.5px;margin-bottom:8px;}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:var(--space-3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:rgba(255,252,249,.5);}
+
+  @media (max-width:900px){
+    .hamburger{display:block;}
+    .nav-links{
+      position:fixed;inset:0 0 0 30%;background:var(--plum-deep);
+      flex-direction:column;justify-content:center;align-items:flex-start;
+      padding:var(--space-5);gap:var(--space-4);
+      transform:translateX(100%);transition:transform .35s ease;
+    }
+    .nav-links.open{transform:translateX(0);}
+    .nav-links a:not(.btn){color:var(--paper)!important;font-size:1.3rem;}
+    .nav-call{margin-top:var(--space-3);}
+    .story-grid,.process-grid,.visit-grid{grid-template-columns:1fr;}
+    .process-grid{display:flex;flex-direction:column-reverse;}
+    .bento{grid-template-columns:1fr 1fr;}
+    .svc-card.span-4,.svc-card.span-3,.svc-card.span-2{grid-column:span 2;}
+    .t-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+    .story-photo::after{display:none;}
+    .hero-stats{gap:var(--space-4);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hero-media img{animation:none;}
+    .reveal{opacity:1;transform:none;transition:none;}
+    *{scroll-behavior:auto!important;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <nav>
+    <a href="#top" class="brand">Happy Nails</a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#story">Our Story</a>
+      <a href="#visit">Hours &amp; Visit</a>
+      <a href="#reviews">Reviews</a>
+      <a href="tel:7032418512" class="nav-call">(703) 241-8512</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-media"><img src="assets/nails-01.jpg" alt="Nail technician applying warm-toned gel polish to a client's hand at Happy Nails Salon"></div>
+  <div class="hero-scrim"></div>
+  <div class="hero-content">
+    <h1 class="reveal">Westover's neighborhood nail studio, for <em>hands that show up looking done</em></h1>
+    <p class="hero-sub reveal">Manicures, pedicures, gel, and dip powder on Washington Blvd — no appointment required. Just Happy Nails, done right.</p>
+    <div class="hero-ctas reveal">
+      <a href="tel:7032418512" class="btn btn-primary">📞 Call (703) 241-8512</a>
+      <a href="#services" class="btn btn-ghost">See Services &amp; Prices</a>
+    </div>
+    <div class="hero-stats reveal">
+      <div><div class="stat-num" data-count="12">0</div><div class="stat-label">Years in Westover</div></div>
+      <div><div class="stat-num" data-count="20">0</div><div class="stat-label">Polish &amp; dip colors</div></div>
+      <div><div class="stat-num">Walk-ins</div><div class="stat-label">Always welcome</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="container story-grid">
+    <div class="story-photo reveal">
+      <img src="assets/nails-03.jpg" alt="Technician painting deep plum nail polish onto a client's fingers at the salon table">
+    </div>
+    <div class="story-text reveal">
+      <span class="eyebrow">Our Story</span>
+      <h2>A little village salon, built one regular at a time</h2>
+      <p>Happy Nails Salon sits right in the heart of Westover Village, where the same faces stop in before work, after school pickup, or on a Saturday afternoon with a friend. We're not a big chain — we're the salon at 5912 Washington Blvd that remembers how you like your almond shape and which gel shade you wore to your cousin's wedding.</p>
+      <p>Our technicians specialize in manicures, pedicures, gel, and dip powder, and we keep the door open for walk-ins because we know Westover doesn't always run on a schedule. Clean tools, no rush, and a chair open more often than not.</p>
+      <a href="tel:7032418512" class="btn btn-outline">Walk in or call ahead</a>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Services &amp; Pricing</span>
+      <h2>Every service, one honest price</h2>
+      <p style="color:#5c4247;">No hidden add-ons at checkout — nail art and extra length are the only upgrades, and we'll always quote before we start.</p>
+    </div>
+    <div class="bento">
+      <div class="svc-card span-4 reveal">
+        <h3>Manicures</h3>
+        <div class="svc-row"><span class="svc-name">Classic Manicure<span class="svc-desc">Shape, cuticle care, massage, polish</span></span><span class="price">$28</span></div>
+        <div class="svc-row"><span class="svc-name">Gel Manicure<span class="svc-desc">Chip-free shine, up to 3 weeks</span></span><span class="price">$40</span></div>
+        <div class="svc-row"><span class="svc-name">Dip Powder Manicure<span class="svc-desc">Durable color, no UV lamp needed</span></span><span class="price">$45</span></div>
+        <div class="svc-row"><span class="svc-name">Kids Manicure (12 &amp; under)</span><span class="price">$20</span></div>
+      </div>
+      <div class="svc-card span-2 featured reveal">
+        <h3>Walk-Ins</h3>
+        <p style="font-size:14.5px;color:rgba(255,252,249,.8);">No booking app, no wait list. Come as you are — most guests are seated within 15 minutes.</p>
+        <div class="svc-row"><span class="svc-name">Polish Change</span><span class="price">$18</span></div>
+        <div class="svc-row"><span class="svc-name">Nail Art</span><span class="price">$5+ /nail</span></div>
+      </div>
+      <div class="svc-card span-3 reveal">
+        <h3>Pedicures</h3>
+        <div class="svc-row"><span class="svc-name">Classic Pedicure<span class="svc-desc">Soak, scrub, shape, polish</span></span><span class="price">$38</span></div>
+        <div class="svc-row"><span class="svc-name">Deluxe Spa Pedicure<span class="svc-desc">Hot stone massage, paraffin dip</span></span><span class="price">$55</span></div>
+        <div class="svc-row"><span class="svc-name">Gel Pedicure</span><span class="price">$48</span></div>
+      </div>
+      <div class="svc-card span-3 reveal">
+        <h3>Combos &amp; Add-Ons</h3>
+        <div class="svc-row"><span class="svc-name">Gel Mani + Classic Pedi</span><span class="price">$70</span></div>
+        <div class="svc-row"><span class="svc-name">Dip Mani + Deluxe Pedi</span><span class="price">$92</span></div>
+        <div class="svc-row"><span class="svc-name">Callus Treatment</span><span class="price">$10</span></div>
+      </div>
+    </div>
+    <div class="walkins-note reveal">
+      <span class="walkins-dot"></span>
+      <span><strong>Walk-ins welcome daily</strong> — appointments never required, but always honored.</span>
+    </div>
+  </div>
+</section>
+
+<section class="process">
+  <div class="container process-grid">
+    <div class="process-photo reveal">
+      <img src="assets/nails-02.jpg" alt="Close-up of nail technicians applying dip powder color to a client's nails">
+    </div>
+    <div class="process-list">
+      <span class="eyebrow reveal">Why Westover Chooses Us</span>
+      <h2 class="reveal">Small salon, real standards</h2>
+      <div class="process-item reveal">
+        <span class="process-index">01</span>
+        <div><h3>Tools cleaned between every guest</h3><p>Hospital-grade disinfection on every implement, every visit — no exceptions, no shortcuts.</p></div>
+      </div>
+      <div class="process-item reveal">
+        <span class="process-index">02</span>
+        <div><h3>20+ gel &amp; dip shades in rotation</h3><p>From neighborhood neutrals to bold seasonal colors, restocked before you run out of favorites.</p></div>
+      </div>
+      <div class="process-item reveal">
+        <span class="process-index">03</span>
+        <div><h3>Walk-ins genuinely welcome</h3><p>We staff for the unplanned Tuesday visit, not just the Saturday rush.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="reviews">
+  <div class="container">
+    <span class="eyebrow reveal">Reviews</span>
+    <h2 class="reveal">What Westover is saying</h2>
+    <div class="t-grid">
+      <div class="t-card reveal">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"I walked in on a Sunday with zero notice and still got a gel set that lasted three full weeks. This is my only nail spot now."</p>
+        <div class="t-name">Maria R.</div>
+        <div class="t-role">Westover resident</div>
+      </div>
+      <div class="t-card reveal">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"The dip powder holds up so much better here than anywhere I've tried in Arlington. Friendly staff, never feels rushed."</p>
+        <div class="t-name">Jenny K.</div>
+        <div class="t-role">Regular, gel &amp; dip</div>
+      </div>
+      <div class="t-card reveal">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"Brought my daughter in for her first manicure and they were so patient with her. Now it's our monthly thing together."</p>
+        <div class="t-name">Priya S.</div>
+        <div class="t-role">Parent &amp; client</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="container visit-grid">
+    <div class="visit-card reveal">
+      <span class="eyebrow">Hours</span>
+      <h2 style="font-size:1.8rem;">When we're open</h2>
+      <div class="hours-row"><span>Monday – Friday</span><span>9:30am – 7:00pm</span></div>
+      <div class="hours-row"><span>Saturday</span><span>9:00am – 6:00pm</span></div>
+      <div class="hours-row"><span>Sunday</span><span>11:00am – 5:00pm</span></div>
+    </div>
+    <div class="visit-card reveal">
+      <span class="eyebrow">Find Us</span>
+      <h2 style="font-size:1.8rem;">Visit the salon</h2>
+      <div class="contact-line"><span class="contact-icon">📍</span><span>5912 Washington Blvd,<br>Arlington, VA (Westover Village)</span></div>
+      <div class="contact-line"><span class="contact-icon">📞</span><a href="tel:7032418512">(703) 241-8512</a></div>
+      <a href="tel:7032418512" class="btn btn-primary" style="margin-top:var(--space-2);">Call to Ask About Availability</a>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="container">
+    <h2 class="reveal">Your nails are five minutes from Washington Blvd</h2>
+    <p class="reveal">No appointment, no problem. Walk in today, or call ahead and we'll have a chair waiting.</p>
+    <div class="hero-ctas reveal">
+      <a href="tel:7032418512" class="btn btn-primary" style="background:var(--paper);color:var(--plum-deep);">📞 Call (703) 241-8512</a>
+      <a href="#services" class="btn btn-ghost">View Prices</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>Happy Nails Salon</h3>
+        <p class="brand-tag">Westover Village's neighborhood nail studio — manicures, pedicures, gel, and dip powder, with the door open for walk-ins.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Visit</h4>
+        <p>5912 Washington Blvd</p>
+        <p>Arlington, VA</p>
+        <a href="tel:7032418512">(703) 241-8512</a>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="#services">Services &amp; Prices</a>
+        <a href="#story">Our Story</a>
+        <a href="#visit">Hours &amp; Visit</a>
+        <a href="#reviews">Reviews</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Happy Nails Salon, Westover Village, Arlington VA</span>
+      <span>Website mockup by Kiran Sen · kirans0615@gmail.com</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', false);
+  }));
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReduced && 'IntersectionObserver' in window) {
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('is-visible'), (i % 6) * 60);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+
+    const counters = document.querySelectorAll('[data-count]');
+    const co = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const target = parseInt(entry.target.dataset.count, 10);
+          let cur = 0;
+          const step = Math.max(1, Math.round(target / 30));
+          const tick = () => {
+            cur += step;
+            if (cur >= target) { entry.target.textContent = target; return; }
+            entry.target.textContent = cur;
+            requestAnimationFrame(tick);
+          };
+          tick();
+          co.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(el => co.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+    document.querySelectorAll('[data-count]').forEach(el => el.textContent = el.dataset.count);
+  }
+</script>
+</body>
+</html>
